@@ -4,11 +4,21 @@
       {{ now.format('HH:mm:ss') }}
     </p>
     <div class="w-2/3 mx-auto">
-      <form class="flex gap-2 h-12" action="https://www.google.com/search" method="GET">
-        <input
-          class="flex-1 h-full px-5 outline-0 bg-[rgba(0,0,0,0.5)] rounded-full" type="text" name="q"
-          placeholder="搜索 Google" autofocus autocomplete="off"
-        >
+      <form :action="searchAction" method="GET" class="h-12">
+        <div class="flex h-full bg-[rgba(0,0,0,0.5)] rounded-full overflow-hidden">
+          <select
+            v-model="searchEngine"
+            class="h-full px-3 outline-0 bg-transparent text-white text-sm cursor-pointer appearance-none text-center"
+          >
+            <option value="bing">Bing</option>
+            <option value="google">Google</option>
+          </select>
+          <div class="self-center h-[60%] w-px bg-[rgba(255,255,255,0.2)] shrink-0"></div>
+          <input
+            class="flex-1 h-full px-5 outline-0 bg-transparent" type="text" name="q"
+            :placeholder="searchPlaceholder" autofocus autocomplete="off"
+          >
+        </div>
       </form>
     </div>
 
@@ -81,10 +91,21 @@ import EditAppItem from '@/overrides/components/cmpCard/EditAppItem.vue'
 import GoOffWork from '@/overrides/components/cmpCard/GoOffWork.vue'
 import Todo from '@/overrides/components/cmpCard/Todo.vue'
 import { storeToRefs } from 'pinia'
+import { computed } from 'vue'
 import { VueDraggable } from 'vue-draggable-plus'
 
 const appStore = useAppStore()
-const { now, homeAppList } = storeToRefs(appStore)
+const { now, homeAppList, searchEngine } = storeToRefs(appStore)
+
+const searchAction = computed(() => {
+  return searchEngine.value === 'bing'
+    ? 'https://www.bing.com/search'
+    : 'https://www.google.com/search'
+})
+
+const searchPlaceholder = computed(() => {
+  return searchEngine.value === 'bing' ? '搜索 Bing' : '搜索 Google'
+})
 </script>
 
 <style scoped>

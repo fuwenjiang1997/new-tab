@@ -34,6 +34,7 @@ export default defineStore('app', () => {
     bgImg: '',
   })
   const [scripts, updateScripts] = useIndexedDB(DBNAME_SCRIPTS, [])
+  const searchEngine = useStorage('searchEngine', 'bing')
   const now = ref(dayjs())
   const nowDay = computed(() => now.value.format('YYYY-MM-DD'))
   const nowDayTodos = computed(() => {
@@ -282,6 +283,7 @@ export default defineStore('app', () => {
     yiyan,
     getYiYan,
     isShowAppSet,
-    appSetForm
+    appSetForm,
+    searchEngine
   }
 })
