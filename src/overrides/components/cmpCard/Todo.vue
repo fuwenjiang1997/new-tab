@@ -205,25 +205,19 @@
   </a-modal>
 </template>
 <script setup>
-import useAppStore from '@/_stores/app'
-import { useStorage } from '@vueuse/core'
 import dayjs from 'dayjs'
 import { cloneDeep } from 'lodash'
 import { storeToRefs } from 'pinia'
-import { computed, ref, watch } from 'vue'
+import { computed, ref } from 'vue'
+import { usePersistedState } from '@/_hooks/usePersistedState'
+import useAppStore from '@/_stores/app'
 
 const appStore = useAppStore()
 const { now } = storeToRefs(appStore)
 const open = ref(false)
 const todoForm = ref({})
 const activeDay = ref(now.value.format('YYYY-MM-DD'))
-const todos = ref({})
-
-watch(() => activeDay.value, () => {
-  todos.value = useStorage(`todos_${activeDay.value.slice(0, 7)}`, {}).value
-}, {
-  immediate: true,
-})
+const todos = computed(() => usePersistedState(`todos_${activeDay.value.slice(0, 7)}`, {}).value)
 
 const baseTody = function () {
   return {

@@ -8,7 +8,7 @@
       <div class="h-10"></div>
       <div class="bg-[#333] h-[1px] my-2"></div>
       <div
-        v-for="(item, index) in menuOptions"
+        v-for="item in menuOptions"
         :key="item.key"
         class="flex items-center gap-2 px-3 py-2 rounded-2xl cursor-pointer hover:bg-[#1d1d1d]"
         :class="{ ' bg-[#1677ff]': activeMenu === item.key }"
@@ -31,15 +31,17 @@
 </template>
 <script setup>
 import {
+  CloseOutlined,
+  DatabaseOutlined,
   InstagramOutlined,
   SearchOutlined,
-  CloseOutlined
 } from '@ant-design/icons-vue'
-import { computed, ref } from 'vue';
-import IconSet from './views/app/IconSet.vue';
+import { storeToRefs } from 'pinia'
+import { computed, ref } from 'vue'
+import useAppStore from '@/_stores/app'
+import IconSet from './views/app/IconSet.vue'
+import DataBackup from './views/data/DataBackup.vue'
 import SerachBar from './views/searchBar/SearchBar.vue'
-import useAppStore from '@/_stores/app';
-import { storeToRefs } from 'pinia';
 
 const appStore = useAppStore()
 const { isShowAppSet } = storeToRefs(appStore)
@@ -55,6 +57,12 @@ const menuOptions = [
     key: 'SerachBar',
     icon: SearchOutlined,
     component: SerachBar
+  },
+  {
+    label: '数据',
+    key: 'DataBackup',
+    icon: DatabaseOutlined,
+    component: DataBackup
   }
 ]
 

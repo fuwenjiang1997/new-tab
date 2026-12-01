@@ -225,10 +225,10 @@ import {
   RightOutlined,
   UnorderedListOutlined,
 } from '@ant-design/icons-vue'
-import { useStorage } from '@vueuse/core'
 import { computed, nextTick, ref, watch } from 'vue'
+import { usePersistedState } from '@/_hooks/usePersistedState'
 
-const notes = useStorage('quickNotes', [])
+const notes = usePersistedState('quickNotes', [])
 const currentIndex = ref(0)
 const listOpen = ref(false)
 const isEditing = ref(false)

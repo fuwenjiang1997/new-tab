@@ -1,26 +1,24 @@
-import { useIndexedDB } from '@/_hooks/useIndexDb'
+import dayjs from 'dayjs'
+import { defineStore } from 'pinia'
+import { computed, onBeforeMount, onMounted, ref, watch } from 'vue'
+import { usePersistedState } from '@/_hooks/usePersistedState'
 import {
-  DBNAME_SCRIPTS,
   MONTH_END,
-  MONTH_START, NOTIFICATION_ALARM, NOTIFICATION_JUST_MESSAGE, NOTIFICATION_TODO
+  NOTIFICATION_ALARM,
+  NOTIFICATION_JUST_MESSAGE,
+  NOTIFICATION_TODO,
 } from '@/_utils/const'
 import {
   chromeNotification,
   generateRandomString,
   getTodayDayjs,
 } from '@/_utils/util'
-import { useStorage } from '@vueuse/core'
-import dayjs from 'dayjs'
-import { defineStore } from 'pinia'
-import { computed, onBeforeMount, onMounted, reactive, ref, watch } from 'vue'
 
 export default defineStore('app', () => {
-  const menus = useStorage('menus', [])
-  const bookmarks = useStorage('bookmarks', {})
-  const todos = useStorage(`todos_${dayjs().format('YYYY-MM')}`, {})
-  const alarmTasks = useStorage('alarmTasks', [])
-  const homeAppList = useStorage('homeAppList', [])
-  const yiyan = useStorage('yiyan', { hitokoto: '', from: '' })
+  const menus = usePersistedState('menus', [])
+  const alarmTasks = usePersistedState('alarmTasks', [])
+  const homeAppList = usePersistedState('homeAppList', [])
+  const yiyan = usePersistedState('yiyan', { hitokoto: '', from: '' })
   const baseGoOffWorkTimeConfig = () => ({
     bgSetType: 1,
     bgColor: 'rgb(244, 238, 230)',
@@ -29,14 +27,14 @@ export default defineStore('app', () => {
     workTime: ['09:00', '18:30'],
     salaryDay: MONTH_END
   })
-  const goOffWorkTimeConfig = useStorage('goOffWorkTimeConfig', baseGoOffWorkTimeConfig())
-  const config = useStorage('config', {
+  const goOffWorkTimeConfig = usePersistedState('goOffWorkTimeConfig', baseGoOffWorkTimeConfig())
+  const config = usePersistedState('config', {
     bgImg: '',
   })
-  const [scripts, updateScripts] = useIndexedDB(DBNAME_SCRIPTS, [])
-  const searchEngine = useStorage('searchEngine', 'bing')
+  const searchEngine = usePersistedState('searchEngine', 'bing')
   const now = ref(dayjs())
   const nowDay = computed(() => now.value.format('YYYY-MM-DD'))
+  const todos = computed(() => usePersistedState(`todos_${nowDay.value.slice(0, 7)}`, {}).value)
   const nowDayTodos = computed(() => {
     return todos.value[nowDay.value] || []
   })
@@ -67,7 +65,6 @@ export default defineStore('app', () => {
         task.notificationSuccessCount = 0
       }
     })
-    todos.value = useStorage(`${nowDay.value.slice(0, 7)}`, {}).value
   })
 
   function checkItemIsNotifify(params, _now = dayjs()) {
@@ -254,7 +251,7 @@ export default defineStore('app', () => {
    * app设置相关
    */
   const isShowAppSet = ref(false)
-  const appSetForm = useStorage('appSetFrom', {
+  const appSetForm = usePersistedState('appSetFrom', {
     iconSize: 60,
     iconRadius: 20,
     iconOpacity: 1,
@@ -268,7 +265,6 @@ export default defineStore('app', () => {
 
   return {
     menus,
-    bookmarks,
     todos,
     now,
     nowDay,
@@ -276,8 +272,6 @@ export default defineStore('app', () => {
     homeAppList,
     homeAppMap,
     config,
-    scripts,
-    updateScripts,
     baseGoOffWorkTimeConfig,
     goOffWorkTimeConfig,
     yiyan,

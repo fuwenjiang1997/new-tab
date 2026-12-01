@@ -2,12 +2,11 @@ import { createPinia } from 'pinia'
 import { createApp } from 'vue'
 import { createRouter, createWebHashHistory } from 'vue-router/auto'
 import routes from '~pages'
+import { migrateLocalStorageToIndexedDb } from '@/_utils/migrateStorage'
 import App from './App.vue'
 import IconCard from './components/Card.vue'
 import CustomPage from './views/custom/Custom.vue'
 import HomePage from './views/home/Home.vue'
-import ScriptPage from './views/script/Script.vue'
-import SetPage from './views/set/Set.vue'
 import '@/assets/index.css'
 
 
@@ -21,10 +20,6 @@ const _routes = [
     component: HomePage,
   },
   {
-    path: '/script',
-    component: ScriptPage,
-  },
-  {
     path: '/custom-page/:pageName',
     component: CustomPage,
   },
@@ -35,9 +30,15 @@ const router = createRouter({
   routes: [...routes, ..._routes],
 })
 
-const app = createApp(App)
-app.use(router)
-app.use(createPinia())
-app.component('MyIconCard', IconCard)
+async function bootstrap() {
+  await migrateLocalStorageToIndexedDb()
 
-app.mount('#app')
+  const app = createApp(App)
+  app.use(router)
+  app.use(createPinia())
+  app.component('MyIconCard', IconCard)
+
+  app.mount('#app')
+}
+
+bootstrap()

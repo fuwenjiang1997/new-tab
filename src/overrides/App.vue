@@ -1,5 +1,5 @@
 <template>
-   <a-config-provider
+  <a-config-provider
     :theme="{
       token: {
         colorPrimaryBorder: '#1677ff',
@@ -94,18 +94,17 @@
   </a-config-provider>
 </template>
 <script setup>
-import useAppStore from '@/_stores/app'
 import {
-  CodeOutlined,
   CopyOutlined,
   HomeOutlined,
   ReloadOutlined,
-  SettingOutlined
+  SettingOutlined,
 } from '@ant-design/icons-vue'
 import { useClipboard } from '@vueuse/core'
 import { storeToRefs } from 'pinia'
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import useAppStore from '@/_stores/app'
 import AddMenuDialog from './components/AddMenuDialog.vue'
 import ContextMenu from './components/ContextMenu.vue'
 import useMenuIcon from './hooks/useMenuIcon'
@@ -122,11 +121,6 @@ const renderMenus = computed(() => {
       label: '首页',
       path: '/home',
       icon: HomeOutlined,
-    },
-    {
-      label: '脚本',
-      path: '/script',
-      icon: CodeOutlined,
     },
   ]
   return [...menus, ...appStore.menus]
