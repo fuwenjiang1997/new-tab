@@ -20,6 +20,7 @@ export const USER_DATA_KEYS = [
   'lotteryDrawHistory',
   'lotteryTickets',
   'lotteryLongTerm',
+  'lotteryHiddenCurrentKeys',
 ]
 
 // 仅缓存，不参与导出

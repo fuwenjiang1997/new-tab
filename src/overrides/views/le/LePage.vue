@@ -269,6 +269,7 @@ import { CopyOutlined, EyeInvisibleOutlined, EyeOutlined, ReloadOutlined } from 
 import { useClipboard } from '@vueuse/core'
 import { message } from 'ant-design-vue'
 import { computed, reactive, ref } from 'vue'
+import { usePersistedState } from '@/_hooks/usePersistedState'
 import useLotteryStore from '@/_stores/lottery'
 import { formatNumbers, formatPrizeLevel } from '@/_utils/lottery'
 import AddTicketDialog from './components/AddTicketDialog.vue'
@@ -304,7 +305,8 @@ function openAddDialog(mode) {
 }
 
 const { copy } = useClipboard()
-const hiddenCurrentKeys = reactive(new Set())
+const hiddenCurrentKeyList = usePersistedState('lotteryHiddenCurrentKeys', [])
+const hiddenCurrentKeys = computed(() => new Set(hiddenCurrentKeyList.value))
 
 function copyNumbers(record) {
   copy(formatNumbers(record.front, record.back))
@@ -312,10 +314,10 @@ function copyNumbers(record) {
 }
 
 function toggleNumberHidden(key) {
-  if (hiddenCurrentKeys.has(key))
-    hiddenCurrentKeys.delete(key)
+  if (hiddenCurrentKeys.value.has(key))
+    hiddenCurrentKeyList.value = hiddenCurrentKeyList.value.filter(item => item !== key)
   else
-    hiddenCurrentKeys.add(key)
+    hiddenCurrentKeyList.value = [...hiddenCurrentKeyList.value, key]
 }
 
 function onHistoryPageChange(page, pageSize) {
@@ -409,6 +411,7 @@ function handleRemoveCurrent(record) {
     lotteryStore.removeLongTerm(record.id)
   else
     lotteryStore.removeTicket(record.id)
+  hiddenCurrentKeyList.value = hiddenCurrentKeyList.value.filter(item => item !== record.key)
   message.success('已删除')
 }
 
