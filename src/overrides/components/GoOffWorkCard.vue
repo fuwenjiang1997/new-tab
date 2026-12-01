@@ -75,7 +75,7 @@ const diffNextSalaryDay = computed(() => {
   if (d.isSame(nextSalaryDay)) {
     return 0
   }
-  if (d.isAfter(nextSalaryDay)) {
+  while (d.isAfter(nextSalaryDay)) {
     nextSalaryDay = nextSalaryDay.add(1, 'month')
   }
   return nextSalaryDay.diff(d, 'd')
