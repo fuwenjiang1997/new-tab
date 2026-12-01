@@ -17,6 +17,9 @@ export const USER_DATA_KEYS = [
   'searchEngine',
   'appSetFrom',
   'quickNotes',
+  'lotteryDrawHistory',
+  'lotteryTickets',
+  'lotteryLongTerm',
 ]
 
 // 仅缓存，不参与导出

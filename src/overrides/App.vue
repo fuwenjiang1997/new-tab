@@ -96,6 +96,7 @@
 <script setup>
 import {
   CopyOutlined,
+  GiftOutlined,
   HomeOutlined,
   ReloadOutlined,
   SettingOutlined,
@@ -121,6 +122,11 @@ const renderMenus = computed(() => {
       label: '首页',
       path: '/home',
       icon: HomeOutlined,
+    },
+    {
+      label: '乐',
+      path: '/le',
+      icon: GiftOutlined,
     },
   ]
   return [...menus, ...appStore.menus]

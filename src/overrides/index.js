@@ -7,6 +7,7 @@ import App from './App.vue'
 import IconCard from './components/Card.vue'
 import CustomPage from './views/custom/Custom.vue'
 import HomePage from './views/home/Home.vue'
+import LePage from './views/le/LePage.vue'
 import '@/assets/index.css'
 
 
@@ -18,6 +19,10 @@ const _routes = [
   {
     path: '/home',
     component: HomePage,
+  },
+  {
+    path: '/le',
+    component: LePage,
   },
   {
     path: '/custom-page/:pageName',
