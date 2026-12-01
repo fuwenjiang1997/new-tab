@@ -1,0 +1,1 @@
+import{b as e,i as t,t as n,z as r}from"./_plugin-vue_export-helper-BKPlu-bA.js";var i={};function a(t,n){return r(),e(`div`,null,`你好`)}t(n(i,[[`render`,a]])).use(router).use(createPinia()).mount(`#app`);

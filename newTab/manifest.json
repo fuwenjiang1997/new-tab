@@ -1,14 +1,10 @@
 {
   "manifest_version": 3,
-  "version": "1.0.3",
+  "version": "1.0.4",
   "name": "New Tab",
   "description": "Chrome New Tab",
   "action": {
     "default_popup": "src/popup/index.html"
-  },
-  "background": {
-    "service_worker": "service-worker-loader.js",
-    "type": "module"
   },
   "chrome_url_overrides": {
     "newtab": "src/overrides/index.html"
@@ -21,7 +17,6 @@
   },
   "permissions": [
     "activeTab",
-    "scripting",
     "storage",
     "tabs",
     "webRequest",
@@ -29,30 +24,6 @@
     "alarms",
     "declarativeNetRequest",
     "declarativeNetRequestWithHostAccess"
-  ],
-  "web_accessible_resources": [
-    {
-      "matches": [
-        "<all_urls>"
-      ],
-      "resources": [
-        "src/contentScript/index.js",
-        "assets/index.js-W86PusgQ.js"
-      ],
-      "use_dynamic_url": false
-    }
-  ],
-  "content_scripts": [
-    {
-      "js": [
-        "assets/index.js-W86PusgQ.js"
-      ],
-      "matches": [
-        "<all_urls>"
-      ],
-      "run_at": "document_end",
-      "all_frames": true
-    }
   ],
   "offline_enabled": true,
   "host_permissions": [
