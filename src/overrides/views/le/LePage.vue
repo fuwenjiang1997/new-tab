@@ -39,6 +39,12 @@
               <span class="text-xs opacity-60">{{ lotteryStore.currentRows.length }} 注</span>
               <a-button
                 size="small"
+                @click="checkDialogRef?.show()"
+              >
+                校验
+              </a-button>
+              <a-button
+                size="small"
                 type="primary"
                 @click="openAddDialog('current')"
               >
@@ -253,6 +259,7 @@
     </div>
 
     <AddTicketDialog ref="addDialogRef" />
+    <CheckNumbersDialog ref="checkDialogRef" />
     <LongTermPoolDialog ref="longTermDialogRef" />
     <RandomNumbersDialog ref="randomDialogRef" />
   </div>
@@ -265,12 +272,14 @@ import { computed, reactive, ref } from 'vue'
 import useLotteryStore from '@/_stores/lottery'
 import { formatNumbers, formatPrizeLevel } from '@/_utils/lottery'
 import AddTicketDialog from './components/AddTicketDialog.vue'
+import CheckNumbersDialog from './components/CheckNumbersDialog.vue'
 import LongTermPoolDialog from './components/LongTermPoolDialog.vue'
 import NumberBalls from './components/NumberBalls.vue'
 import RandomNumbersDialog from './components/RandomNumbersDialog.vue'
 
 const lotteryStore = useLotteryStore()
 const addDialogRef = ref()
+const checkDialogRef = ref()
 const longTermDialogRef = ref()
 const randomDialogRef = ref()
 
